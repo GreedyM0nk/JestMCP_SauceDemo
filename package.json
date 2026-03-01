@@ -1,0 +1,39 @@
+{
+  "name": "api-test-framework",
+  "version": "1.0.0",
+  "description": "Automated API testing framework for Sauce Demo Shopify store using Jest and Supertest",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --runInBand",
+    "test:verbose": "jest --runInBand --verbose",
+    "test:coverage": "jest --runInBand --coverage",
+    "test:storefront": "jest --runInBand tests/storefront",
+    "test:products": "jest --runInBand tests/products",
+    "test:cart": "jest --runInBand tests/cart",
+    "test:search": "jest --runInBand tests/search",
+    "test:collections": "jest --runInBand tests/collections",
+    "test:analytics": "jest --runInBand tests/analytics",
+    "pretest": "cp allure-categories.json allure-results/categories.json 2>/dev/null; cp allure-environment.properties allure-results/environment.properties 2>/dev/null; exit 0",
+    "report:generate": "allure generate ./allure-results -o ./allure-report --clean",
+    "report:open": "allure open ./allure-report",
+    "report:clean": "rm -rf allure-results allure-report",
+    "test:report": "npm run report:clean && npm test && npm run report:generate && npm run report:open"
+  },
+  "keywords": [
+    "api-testing",
+    "jest",
+    "supertest",
+    "shopify"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "allure-commandline": "^2.37.0",
+    "allure-jest": "^3.5.0",
+    "allure-js-commons": "^3.5.0",
+    "dotenv": "^17.3.1",
+    "jest": "^30.2.0",
+    "supertest": "^7.2.2"
+  }
+}
